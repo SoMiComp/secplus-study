@@ -167,6 +167,27 @@ Q4: Your school's IT department wants to stop installing security patches becaus
 
 Book Ch. 2 Review Questions: these cover non-repudiation, AAA, gap analysis, Zero Trust, physical security, and deception, so they go at the end of the last Chapter 2 video (Deception and Disruption).`}
  }
+ ,
+ {id:"v1-2-nonrep", title:"Non-repudiation – SY0-701 1.2", yt:"XxnCxPEllMg", len:478,
+  qs:[
+  {id:"c2q2",t:255,label:"Book Ch. 2, Q2",topic:"Non-repudiation",q:"What does non-repudiation mean in cybersecurity?",c:[
+   ["Assurance that someone can't deny the validity of something",1,"Correct! Non-repudiation means a sender can't take it back or say 'that wasn't me.' Messer's point: a digital signature gives proof of integrity AND proof of origin, and anyone else can check it, so the sender can't deny it."],
+   ["Making sure systems run correctly and efficiently",0,"Not quite. Keeping systems up and running well is closer to Availability. Non-repudiation is about proof that someone can't deny what they sent or did."],
+   ["Stopping unauthorized access to sensitive data",0,"Not quite. Keeping people out of sensitive data is Confidentiality (encryption, access controls). Non-repudiation is about proof that someone can't deny what they sent or did."],
+   ["Keeping data accurate and consistent over its whole life",0,"Close, but that's Integrity. Messer shows a hash proves the data wasn't changed, but a hash alone can't show WHO sent it. Non-repudiation needs proof of origin too, which a digital signature adds."]]}
+  ],
+  note:{t:470,text:`COPY THESE INTO YOUR DOC AND ANSWER THEM THERE.
+
+Non-repudiation Scenario Questions (test sections C-E style):
+Q1: You download a big software installer and the website lists its hash. Your hash of the file doesn't match. What does that tell you, what doesn't it tell you, and what two things could you do next?
+Q2: Explain the difference between proof of integrity and proof of origin. Which one does a hash give you, and what does a digital signature add?
+Q3: Alice digitally signs an email to Bob that says "You're hired, Bob." Walk through the steps: which key does Alice use to sign, which key does Bob use to check it, and how does Bob know the message wasn't changed?
+Q4: A manager emails an approval for a $50,000 purchase, then later says "I never sent that." How could a digital signature settle this, and why couldn't the manager just say someone else signed it?
+
+Heads up (book vs. Messer): in the CIA Triad video Messer files non-repudiation under Integrity. The book treats it as its own concept next to the CIA triad. Both are fine to know, but on class tests use the book's wording: "assurance that someone can't deny the validity of something."
+
+Book Ch. 2 Review Questions: these go at the end of the last Chapter 2 video (Deception and Disruption).`}
+ }
 ]}
 ];
 
@@ -221,17 +242,18 @@ function videoPage(v){
  const start=()=>{player=new YT.Player("yt",{videoId:v.yt,playerVars:{rel:0,modestbranding:1,start:Math.floor(w),playsinline:1},events:{onReady:()=>loop(v),onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)finish(v)}}})};
  if(window.YT&&YT.Player)start();else window._ytq=start;
 }
-let busy=false;
+let busy=false,hold=0;
 function loop(v){
  busy=false;
  timer=setInterval(()=>{
-  if(!player||!player.getCurrentTime||busy)return;
+  if(!player||!player.getCurrentTime)return;
   const cur=player.getCurrentTime(),max=P.watch[v.id]||0;
+  if(busy){if(player.getPlayerState&&player.getPlayerState()===1||Math.abs(cur-hold)>1.5){player.pauseVideo();player.seekTo(hold,true)}return}   // keep video stopped while a question or note is open
   const next=v.qs.find(q=>!P.answers[q.id]);
   const cap=next?next.t:(P.noteSeen?.[v.id]?Infinity:v.note.t);
   if(cur>max+2){player.seekTo(Math.min(max,cap),true);return}   // block skipping ahead
   if(cur>=cap){player.pauseVideo();player.seekTo(cap,true);P.watch[v.id]=Math.max(max,cap);save();
-   busy=true;next?ask(v,next):showNote(v);return}
+   hold=cap;busy=true;next?ask(v,next):showNote(v);return}
   if(cur>max){P.watch[v.id]=cur;save()}
  },250);
 }
