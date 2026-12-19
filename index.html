@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security+ study videos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#5b6470,#9aa7ad);--rule:light-dark(#dde3e6,#24343a);--card:light-dark(#f4f7f8,#13201f);--teal:light-dark(#0b5d63,#4fb3ba);--good:light-dark(#1d7a3a,#5fd38a);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:26px}h3{font-size:19px}
+a{color:var(--teal)}
+button{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;font-weight:600}
+button.ghost{background:transparent;color:var(--teal)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--teal);color:#fff}
+header .wrap{padding-block:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header a{color:#fff;text-decoration:none;font-weight:600}
+header nav{display:flex;gap:18px;flex-wrap:wrap}
+.brand{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px}
+</style>
+<header><div class="wrap"><a class="brand" href="#home">Security+ study videos</a><nav><a href="#home">Progress</a><a href="#review">Missed questions</a><a href="#backup">Back up</a></nav></div></header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0 28px}
+.stat{background:var(--card);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:34px;font-family:"Libre Caslon Text",Georgia,serif;color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ch{margin-bottom:26px}
+.ch h3 span{font-family:Inter,sans-serif;font-size:15px;color:var(--mute);font-weight:400}
+.vid{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--rule);padding:12px 0}
+.vid a{font-weight:600;text-decoration:none}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--card);color:var(--mute);white-space:nowrap}
+.pill.done{background:var(--teal);color:#fff}
+.bar{height:10px;background:var(--rule);border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.bar.weak i{background:var(--bad)}
+.topic{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.player iframe,#yt{position:absolute;inset:0;width:100%;height:100%}
+.panel{background:var(--card);border-radius:10px;padding:18px;margin-top:16px}
+.choice{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--rule);margin:8px 0;padding:10px 14px;font-weight:400;height:auto}
+.choice.right{border:2px solid var(--good)}
+.choice.wrong{border:2px solid var(--bad)}
+.fb{margin:6px 0 4px;padding:10px 14px;border-radius:8px;border-left:4px solid var(--teal);background:var(--bg)}
+.fb.good{border-color:var(--good)}.fb.badf{border-color:var(--bad)}
+.lock{font-size:14px;color:var(--mute);margin-top:8px}
+pre.note{white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;background:var(--bg);padding:14px;border-radius:8px;max-height:420px;overflow:auto}
+textarea{width:100%;min-height:140px;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style>
+<main class="wrap" id="app"><p class="mute">Loading…</p></main>
+
+<script>
+/* ======== COURSE DATA ========
+   Each question: id, t (seconds into video), label, topic, q, c = [[choice text, 1 if correct else 0, feedback], ...]
+   Add new videos to a chapter's "videos" list, and new chapters to COURSE. */
+const COURSE = [
+{ch:1, title:"Security Controls", videos:[
+ {id:"v1-1", title:"Security Controls – SY0-701 1.1", yt:"STM3EUvL7wg", len:709,
+  qs:[
+  {id:"c1q1",t:116,label:"Book Ch. 1, Q1",topic:"Control categories",q:"Which category of controls involves decisions and management of risk?",c:[
+   ["Managerial controls",1,"Correct! Managerial controls are the decisions management makes about risk, like risk assessments, policies, and security planning."],
+   ["Operational controls",0,"Not quite. Operational controls are carried out by people day to day (guards, following procedures). Deciding and managing risk is a Managerial control."],
+   ["Technical controls",0,"Not quite. Technical controls are done by systems, like firewalls and encryption. Deciding and managing risk is a Managerial control."],
+   ["Physical controls",0,"Not quite. Physical controls protect buildings and equipment, like locks and fences. Deciding and managing risk is a Managerial control."]]},
+  {id:"c1q2",t:116,label:"Book Ch. 1, Q2",topic:"Control categories",q:"The configuration and workings of firewalls and access control fall under which category of controls?",c:[
+   ["Technical controls",1,"Correct! Firewalls and access control systems are run by technology, so they are Technical controls."],
+   ["Operational controls",0,"Not quite. Operational controls are things people do, like guards and training. Firewalls are run by systems, so they are Technical."],
+   ["Managerial controls",0,"Not quite. Managerial controls are management's policies and risk decisions. Firewalls are run by systems, so they are Technical."],
+   ["Physical controls",0,"Not quite. Physical controls protect the building, like locks and fences. Firewalls are run by systems, so they are Technical."]]},
+  {id:"c1q3",t:173,label:"Book Ch. 1, Q3",topic:"Control categories",q:"Which control category involves securing physical access to an organization's building and equipment?",c:[
+   ["Physical controls",1,"Correct! Physical controls secure the building and equipment, like locks, fences, badges, and guards at the door."],
+   ["Technical controls",0,"Not quite. Technical controls are done by systems, like firewalls. Locking up the building is a Physical control."],
+   ["Managerial controls",0,"Not quite. Managerial controls are policies and risk decisions. Locking up the building is a Physical control."],
+   ["Operational controls",0,"Not quite. Operational controls are things people carry out, like training. Locking up the building is a Physical control."]]},
+  {id:"c1q4",t:173,label:"Book Ch. 1, Q4",topic:"Control categories",q:"Which category of controls is executed by people and involves user awareness and training? (Heads up: Messer calls awareness programs Operational, but the book's answer key says otherwise. Go with the book for your test.)",c:[
+   ["Managerial controls",1,"Correct for the book! The book's answer key puts awareness training under Managerial controls. Heads up: Messer calls it Operational, since people carry it out. Use the book's answer on class tests."],
+   ["Operational controls",0,"Messer would agree with you, since people carry out training (Operational). But the book's answer key says Managerial, so go with Managerial on class tests."],
+   ["Technical controls",0,"Not quite. Technical controls are done by systems, like firewalls. Training is done by people, and the book files it under Managerial."],
+   ["Physical controls",0,"Not quite. Physical controls protect the building, like locks and fences. The book files training under Managerial."]]},
+  {id:"c1q5",t:173,label:"Book Ch. 1, Q5",topic:"Control categories",q:"Security awareness training and formal change-management procedures are examples of which category of controls?",c:[
+   ["Managerial controls",1,"Correct (per the book)! Policies like training programs and change-management procedures are set by management, so the book calls them Managerial."],
+   ["Technical controls",0,"Not quite. Technical controls are done by systems, like firewalls. Training and change-management procedures are Managerial in the book."],
+   ["Operational controls",0,"Close, and Messer might lean this way since people carry out training. But the book's key says Managerial, so use that on class tests."],
+   ["Physical controls",0,"Not quite. Physical controls protect the building, like locks and fences. Training and change management are Managerial in the book."]]},
+  {id:"c1q6",t:237,label:"Book Ch. 1, Q6",topic:"Control types",q:"Which type of controls are implemented to prevent incidents from happening, with examples such as access lists, passwords, and fences?",c:[
+   ["Preventive controls",1,"Correct! Preventive controls block an incident before it happens. Access lists, passwords, and fences all stop people from getting in."],
+   ["Detective controls",0,"Not quite. Detective controls spot an incident while or after it happens (logs, cameras). Passwords and fences stop it first, so they're Preventive."],
+   ["Corrective controls",0,"Not quite. Corrective controls fix things after an incident (restoring backups). Passwords and fences stop it first, so they're Preventive."],
+   ["Deterrent controls",0,"Close, but deterrent controls only discourage (warning signs). Access lists, passwords, and fences actually block access, so they're Preventive."]]},
+  {id:"c1q7",t:294,label:"Book Ch. 1, Q7",topic:"Control types",q:"What type of controls are meant to deter threat actors from executing offensive assaults on an environment, thereby preventing incidents from occurring?",c:[
+   ["Deterrent controls",1,"Correct! Deterrent controls make attackers think twice, like warning signs, splash screens, or visible alarms. They discourage but don't fully block."],
+   ["Corrective controls",0,"Not quite. Corrective controls fix things after an incident. Scaring attackers off beforehand is a Deterrent control."],
+   ["Preventive controls",0,"Close! Preventive controls actually block access (locks, passwords). The key word is 'deter', which means discourage, so it's Deterrent."],
+   ["Detective controls",0,"Not quite. Detective controls notice an attack while or after it happens. Discouraging attackers beforehand is a Deterrent control."]]},
+  {id:"c1q8",t:346,label:"Book Ch. 1, Q8",topic:"Control types",q:"Detective controls are designed to do which of the following?",c:[
+   ["Monitor and detect any unauthorized behavior or hazard",1,"Correct! Detective controls watch for and catch bad activity, like cameras, audit logs, and IDS alerts. They don't stop it, they find it."],
+   ["Correct a problem during an incident",0,"Not quite. Fixing a problem is the job of Corrective controls. Detective controls monitor and detect."],
+   ["Deter potential attackers",0,"Not quite. Deterring attackers is the job of Deterrent controls. Detective controls monitor and detect."],
+   ["Prevent incidents from happening",0,"Not quite. Preventing incidents is the job of Preventive controls. Detective controls monitor and detect."]]},
+  {id:"c1q9",t:454,label:"Book Ch. 1, Q9",topic:"Control types",q:"Corrective controls are used at which stage of an incident?",c:[
+   ["After the event",1,"Correct! Corrective controls kick in after an incident to fix it and limit damage, like restoring from backups or patching a system."],
+   ["Before the event",0,"Not quite. Before the event is when Preventive and Deterrent controls work. Corrective controls fix things after."],
+   ["During the event",0,"Not quite. During the event is mostly when Detective controls catch it. The book says Corrective controls are used after the event."],
+   ["They are not linked to a specific stage of an incident",0,"Not quite. Each control type lines up with a stage. Corrective controls are tied to after the event."]]},
+  {id:"c1q10",t:637,label:"Book Ch. 1, Q10",topic:"Control types",q:"What is the main purpose of directive controls in an organization's security system?",c:[
+   ["To guide the operation and use of systems within an organization",1,"Correct! Directive controls tell people how to act, like policies, procedures, and posted instructions. They guide, but they're the weakest since people can ignore them."],
+   ["To provide physical protection against threats",0,"Not quite. Physical protection is a Physical control category. Directive controls guide how people use systems."],
+   ["To prevent incidents from happening",0,"Not quite. Preventing incidents is what Preventive controls do. Directive controls guide how people use systems."],
+   ["To correct problems during an incident",0,"Not quite. Fixing problems is what Corrective controls do. Directive controls guide how people use systems."]]}
+  ],
+  note:{t:690,text:`COPY THESE INTO YOUR DOC AND ANSWER THEM THERE.
+
+Book Ch. 1 Review Questions:
+Q1: What control category is handled by an organization's management?
+Q2: What control category is meant to increase individual and group system security?
+Q3: What control category do firewalls fall under?
+Q4: What control type enforces security policy?
+Q5: What control type is meant to discourage someone from breaking policies?
+Q6: What control type warns you that physical security is being violated?
+Q7: What control type includes all the controls used during an incident?
+Q8: What control type is also called an alternative control?
+Q9: What type of control would door access be?
+Q10: What type of control would you use to control who gets into a server room?
+
+Scenario Questions (test sections C-E style):
+Q11: A company puts a sign on the server room door that says "Authorized personnel only. All entry is recorded." What control type is the sign, and what control type is the recording? Explain both.
+Q12: After ransomware hits, the IT team restores files from last night's backup. What control type is the restore, and name one preventive control that could have stopped the attack.
+Q13: A two-person business can't do separation of duties. What kind of control could it use instead? Give an example.
+Q14: Your school makes every student sign an acceptable use policy before using the computers. Which control category and control type is this, and why?`}
+ }
+]},
+{ch:2, title:"Fundamental Security Concepts", videos:[
+ {id:"v1-2-cia", title:"The CIA Triad – SY0-701 1.2", yt:"SBcDGb9l6yo", len:318,
+  qs:[
+  {id:"c2q1",t:167,label:"Book Ch. 2, Q1",topic:"CIA triad",q:"What is the confidentiality part of the CIA triad designed to do?",c:[
+   ["Protect information from unauthorized access and disclosure",1,"Correct! Confidentiality keeps information secret so only the right people can see it. Messer's examples: encryption, access controls, and two-factor authentication."],
+   ["Keep data accurate and trustworthy over its whole life",0,"Not quite. Keeping data accurate and trustworthy is Integrity, the 'I' in CIA. Confidentiality is about keeping it secret."],
+   ["Make sure systems and data are there when authorized users need them",0,"Not quite. Being there when users need it is Availability, the 'A' in CIA. Confidentiality is about keeping it secret."],
+   ["Prove that someone can't deny doing something",0,"Not quite. Proving someone can't deny an action is non-repudiation. Confidentiality is about keeping information secret."]]},
+  {id:"c2q4",t:304,label:"Book Ch. 2, Q4",topic:"CIA triad",q:"In the CIA triad, what does availability make sure of?",c:[
+   ["Systems and data are accessible and usable when authorized users need them",1,"Correct! Availability means systems and data are up and usable when the right people need them. Messer's examples: redundancy, fault tolerance, and patching."],
+   ["Data is protected from unauthorized changes",0,"Not quite. Protecting data from unauthorized changes is Integrity (hashing, digital signatures). Availability is about being up and usable."],
+   ["Information is protected from unauthorized access",0,"Not quite. Protecting information from unauthorized access is Confidentiality (encryption, access controls). Availability is about being up and usable."],
+   ["There is a way to authenticate who sent a message",0,"Not quite. Proving who sent a message is non-repudiation, which Messer files under Integrity. Availability is about being up and usable."]]}
+  ],
+  note:{t:305,text:`COPY THESE INTO YOUR DOC AND ANSWER THEM THERE.
+
+CIA Triad Scenario Questions (test sections C-E style):
+Q1: A hospital encrypts its patient records, and nurses need a badge plus a PIN to open them. Which part of the CIA triad is being protected, and which techniques from the video are being used?
+Q2: An attacker changes the dollar amount on an invoice while it is being emailed to a customer. Which part of the CIA triad was broken, and how could hashing or a digital signature have caught the change?
+Q3: An online store's website goes down on Black Friday because the only server's hard drive failed. Which part of the CIA triad was hurt, and what two things from the video could the store have done to keep the site up?
+Q4: Your school's IT department wants to stop installing security patches because updates sometimes break things. Explain how skipping patches could hurt availability AND confidentiality.
+
+Book Ch. 2 Review Questions: these cover non-repudiation, AAA, gap analysis, Zero Trust, physical security, and deception, so they go at the end of the last Chapter 2 video (Deception and Disruption).`}
+ }
+]}
+];
+
+/* ======== PROGRESS (saved in this browser) ======== */
+{
+const KEY="secplus-progress-v1";
+let P={answers:{},watch:{},done:{},cleared:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.answers)P=Object.assign(P,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById("app");
+const allVideos=()=>COURSE.flatMap(ch=>ch.videos.map(v=>Object.assign({ch:ch.ch},v)));
+const allQs=()=>allVideos().flatMap(v=>v.qs.map(q=>Object.assign({vid:v.id,vtitle:v.title},q)));
+const score=qs=>{let a=0,r=0;qs.forEach(q=>{const x=P.answers[q.id];if(x){a++;if(x.correct)r++}});return {a,r,n:qs.length,pct:a?Math.round(100*r/a):null}};
+const fmt=s=>s.pct===null?"not started":`${s.r}/${s.a} right (${s.pct}%)`;
+const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Progress page ---------- */
+function home(){
+ const qs=allQs(),s=score(qs),vids=allVideos(),done=vids.filter(v=>P.done[v.id]).length;
+ const missed=qs.filter(q=>P.answers[q.id]&&!P.answers[q.id].correct);
+ const topics={};qs.forEach(q=>{const x=P.answers[q.id];if(!x)return;const t=topics[q.topic]||(topics[q.topic]={a:0,r:0});t.a++;if(x.correct)t.r++});
+ const tlist=Object.entries(topics).map(([k,v])=>({k,pct:Math.round(100*v.r/v.a),a:v.a,r:v.r})).sort((x,y)=>x.pct-y.pct);
+ app.innerHTML=`<h1>Your Security+ progress</h1>
+ <div class="stats">
+  <div class="stat"><b>${s.pct===null?"–":s.pct+"%"}</b>Course score</div>
+  <div class="stat"><b>${done}/${vids.length}</b>Videos finished</div>
+  <div class="stat"><b>${s.a}/${s.n}</b>Questions answered</div>
+  <div class="stat"><b>${missed.length}</b>Missed questions</div>
+ </div>
+ <div class="grid"><section>
+ ${COURSE.map(ch=>{const cs=score(ch.videos.flatMap(v=>v.qs));return `<div class="ch"><h3>Chapter ${ch.ch}: ${esc(ch.title)} <span>· ${fmt(cs)}</span></h3>
+  ${ch.videos.map(v=>{const vs=score(v.qs);return `<div class="vid"><a href="#${v.id}">${esc(v.title)}</a><span class="pill ${P.done[v.id]?"done":""}">${P.done[v.id]?"Finished · ":""}${fmt(vs)}</span></div>`}).join("")}</div>`}).join("")}
+ </section><aside>
+ <h3>Topics, weakest first</h3>
+ ${tlist.length?tlist.map(t=>`<div class="topic"><span>${esc(t.k)}${t.pct<70?" · needs work":""}</span><span>${t.r}/${t.a}</span></div><div class="bar ${t.pct<70?"weak":""}"><i style="width:${t.pct}%"></i></div>`).join(""):`<p class="mute">Answer some questions and your topics show up here.</p>`}
+ ${missed.length?`<p><a href="#review">Retry your ${missed.length} missed question${missed.length>1?"s":""} →</a></p>`:""}
+ </aside></div>`;
+}
+
+/* ---------- Video page with locked player ---------- */
+let player=null,timer=null;
+function stopPlayer(){clearInterval(timer);timer=null;try{player&&player.destroy()}catch(e){}player=null}
+function videoPage(v){
+ const vs=score(v.qs);
+ app.innerHTML=`<p><a href="#home">← Progress</a></p><h2>${esc(v.title)}</h2>
+ <p class="mute">Chapter ${v.ch} · ${v.qs.length} questions · ${fmt(vs)}. The video stops at each question. You can rewind, but you can't skip past what you've watched.</p>
+ <div class="player"><div id="yt"></div></div>
+ <div id="qpanel"></div>`;
+ const w=P.watch[v.id]||0;
+ const start=()=>{player=new YT.Player("yt",{videoId:v.yt,playerVars:{rel:0,modestbranding:1,start:Math.floor(w),playsinline:1},events:{onReady:()=>loop(v),onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)finish(v)}}})};
+ if(window.YT&&YT.Player)start();else window._ytq=start;
+}
+let busy=false;
+function loop(v){
+ busy=false;
+ timer=setInterval(()=>{
+  if(!player||!player.getCurrentTime||busy)return;
+  const cur=player.getCurrentTime(),max=P.watch[v.id]||0;
+  const next=v.qs.find(q=>!P.answers[q.id]);
+  const cap=next?next.t:(P.noteSeen?.[v.id]?Infinity:v.note.t);
+  if(cur>max+2){player.seekTo(Math.min(max,cap),true);return}   // block skipping ahead
+  if(cur>=cap){player.pauseVideo();player.seekTo(cap,true);P.watch[v.id]=Math.max(max,cap);save();
+   busy=true;next?ask(v,next):showNote(v);return}
+  if(cur>max){P.watch[v.id]=cur;save()}
+ },250);
+}
+function ask(v,q,reviewMode){
+ const box=document.getElementById("qpanel");
+ const order=shuffle(q.c);
+ box.innerHTML=`<div class="panel"><p class="mute">${esc(q.label)} · ${esc(q.topic)}</p><h3>${esc(q.q)}</h3>
+ ${order.map((c,i)=>`<button class="choice" data-i="${i}">${esc(c[0])}</button>`).join("")}<div id="fbx"></div></div>`;
+ box.scrollIntoView({behavior:"smooth",block:"start"});
+ box.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{
+  const c=order[+b.dataset.i],ok=!!c[1];
+  box.querySelectorAll(".choice").forEach((x,i)=>{x.disabled=true;if(order[i][1])x.classList.add("right")});
+  if(!ok)b.classList.add("wrong");
+  if(reviewMode){if(ok){P.cleared[q.id]=Date.now()}}
+  else if(!P.answers[q.id]){P.answers[q.id]={correct:ok,picked:c[0],at:Date.now()}}
+  save();
+  const right=order.find(x=>x[1]);
+  document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"good":"badf"}">${esc(c[2])}</div>
+   ${ok?"":`<div class="fb">The answer is <b>${esc(right[0])}</b>. ${esc(right[2])}</div>`}
+   <div class="row"><button id="cont">${reviewMode?"Next":"Continue video"}</button></div>`;
+  document.getElementById("cont").addEventListener("click",()=>{box.innerHTML="";if(reviewMode)reviewMode();else{busy=false;player&&player.playVideo()}});
+ }));
+}
+function showNote(v){
+ const box=document.getElementById("qpanel");
+ box.innerHTML=`<div class="panel"><h3>Open-ended questions</h3><p class="mute">Copy these into your doc and answer them there. Then paste your answers to Claude for grading.</p>
+ <pre class="note">${esc(v.note.text)}</pre><div class="row"><button id="cp">Copy questions</button><button class="ghost" id="cont">Finish video</button><span id="cpm" class="mute"></span></div></div>`;
+ document.getElementById("cp").addEventListener("click",()=>{navigator.clipboard.writeText(v.note.text).then(()=>document.getElementById("cpm").textContent="Copied.",()=>document.getElementById("cpm").textContent="Copy didn't work. Select the text and copy it.")});
+ document.getElementById("cont").addEventListener("click",()=>{P.noteSeen=P.noteSeen||{};P.noteSeen[v.id]=1;finish(v);busy=false;player&&player.playVideo()});
+}
+function finish(v){if(v.qs.every(q=>P.answers[q.id])&&P.noteSeen?.[v.id]){P.done[v.id]=Date.now();save()}}
+
+/* ---------- Missed-question review ---------- */
+function review(){
+ const missed=allQs().filter(q=>P.answers[q.id]&&!P.answers[q.id].correct);
+ const todo=missed.filter(q=>!P.cleared[q.id]);
+ app.innerHTML=`<p><a href="#home">← Progress</a></p><h2>Missed questions</h2>
+ <p class="mute">${missed.length} missed so far. ${todo.length} still to get right on a retry. Your first answer stays in your score; retries are for practice.</p>
+ <div class="row"><button id="go" ${todo.length?"":"disabled"}>Retry the ${todo.length} not yet fixed</button><button class="ghost" id="all" ${missed.length?"":"disabled"}>Retry all ${missed.length} missed</button></div>
+ <div id="qpanel"></div>
+ ${missed.map(q=>`<div class="vid"><span>${esc(q.label)}: ${esc(q.q)}</span><span class="pill ${P.cleared[q.id]?"done":""}">${P.cleared[q.id]?"Fixed on retry":"Not fixed"}</span></div>`).join("")}`;
+ const run=list=>{let i=0;const nxt=()=>{if(i>=list.length){review();return}const q=list[i++];ask(null,q,nxt)};nxt()};
+ document.getElementById("go").addEventListener("click",()=>run(shuffle(todo)));
+ document.getElementById("all").addEventListener("click",()=>run(shuffle(missed)));
+}
+
+/* ---------- Back up / move progress ---------- */
+function backup(){
+ app.innerHTML=`<p><a href="#home">← Progress</a></p><h2>Back up or move your progress</h2>
+ <p>Your progress is saved in this browser only. To move it to another computer or phone, copy the code below, open the site there, and paste it into the box.</p>
+ <textarea id="out" readonly>${esc(JSON.stringify(P))}</textarea><div class="row"><button id="cp">Copy backup code</button><span id="m" class="mute"></span></div>
+ <h3 style="margin-top:28px">Load a backup</h3><textarea id="in" placeholder="Paste a backup code here"></textarea>
+ <div class="row"><button id="ld">Load backup</button><span id="m2" class="mute"></span></div>`;
+ document.getElementById("cp").addEventListener("click",()=>navigator.clipboard.writeText(JSON.stringify(P)).then(()=>m.textContent="Copied.",()=>m.textContent="Select the text and copy it."));
+ document.getElementById("ld").addEventListener("click",()=>{try{const s=JSON.parse(document.getElementById("in").value);if(!s.answers)throw 0;P=Object.assign({answers:{},watch:{},done:{},cleared:{}},s);save();m2.textContent="Loaded."}catch(e){m2.textContent="That code didn't work. Check you copied all of it."}});
+}
+
+/* ---------- Routing ---------- */
+function route(){
+ stopPlayer();
+ const h=location.hash.slice(1)||"home",v=allVideos().find(x=>x.id===h);
+ if(v)videoPage(v);else if(h==="review")review();else if(h==="backup")backup();else home();
+ window.scrollTo(0,0);
+}
+window.onYouTubeIframeAPIReady=()=>{if(window._ytq){window._ytq();window._ytq=null}};
+addEventListener("hashchange",route);
+route();
+}
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
